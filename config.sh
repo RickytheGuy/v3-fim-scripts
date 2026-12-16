@@ -7,6 +7,7 @@
 export NOBACKUP_DIR=${NOBACKUP_DIR:-/nobackup/autodelete/grp/grp_rchales} # Where computation happens
 export DATA_DIR=${DATA_DIR:-$NOBACKUP_DIR/data}
 export NENCARTA_CACHE_DIR=${NENCARTA_CACHE_DIR:-$NOBACKUP_DIR/}
+export NUMBA_CACHES=${NUMBA_CACHES:-$NOBACKUP_DIR/numba-cache}  # numba's compiled code, left for later tasks (see compute.sh)
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Inputs

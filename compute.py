@@ -18,6 +18,7 @@ import glob
 import math
 import os
 import shutil
+import sys
 from pathlib import Path
 
 for _var in ("NUMBA_NUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "POLARS_MAX_THREADS",
@@ -377,7 +378,9 @@ def compute(args: argparse.Namespace) -> None:
         # being made again with the neighbours' water
         shutil.rmtree(output_dir / name)
 
-    process_watershed(watershed_dict)
+    if not process_watershed(watershed_dict):
+        # nencarta prints the tile's error and carries on; failing makes sacct show it
+        sys.exit(f"nencarta could not finish pass {args.pass_number} of {args.dem.name}; its error is above.")
     if exchange == "pass1":
         return
 

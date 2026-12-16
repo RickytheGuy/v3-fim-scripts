@@ -1,6 +1,6 @@
 #!/bin/bash
 CPUS=1  # compute.py runs every stage on one thread: a pass uses 60-90% of one core, the rest waiting on files
-PASS1_MEM=${PASS1_MEM:-6g}
+PASS1_MEM=${PASS1_MEM:-8g}
 PASS2_MEM=${PASS2_MEM:-12g}
 TIME="01:10:00"       # each tile's pass (pass 1 took up to 9 minutes, pass 2 up to 28)
 TASK_TIME="01:25:00"  # each array task's, so that a task maps one tile
